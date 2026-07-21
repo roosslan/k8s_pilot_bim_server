@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pilot-bim-server
+  labels:
+    app: pilot-bim-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pilot-bim-server
+  template:
+    metadata:
+      labels:
+        app: pilot-bim-server
+    spec:
+      containers:
+      - name: pilot-bim-server
+        image: registry.ascon.ru/project/pilotdev/pilot/pilot-bim-server:26.1.0
+        command: ["./Ascon.Pilot.BimService"]
+        volumeMounts:
+        - name: logs
+          mountPath: /App/logs
+        env:
+        - name: PATH
+          value: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        - name: ASPNETCORE_URLS
+          value: "http://+:80"
+        - name: TERM
+          value: "xterm-256color" 
+        - name: DEBIAN_FRONTEND
+          value: "noninteractive"
+
+      volumes:
+        - name: logs
+          hostPath:
+            path: /volume3/pilot-server/bim/logs

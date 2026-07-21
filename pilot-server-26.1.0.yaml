@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pilot-server
+  labels:
+    app: pilot-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pilot-server
+  template:
+    metadata:
+      labels:
+        app: pilot-server
+    spec:
+      containers:
+      - name: pilot-server
+        image: registry.ascon.ru/project/pilotdev/pilot/pilot-server:26.1.0
+
+        command: ["./Ascon.Pilot.Daemon", "/App/settings.xml"]
+  #      ports:
+  #      - name: main-port
+  #        containerPort: 8095
+        volumeMounts:
+        - name: logs
+          mountPath: /App/logs
+        - name: databases
+          mountPath: /usr/share/ascon/databases
+        - name: aspnet
+          mountPath: /root/.aspnet
+        - name: license
+          mountPath: /usr/share/ASCON
+        - name: settings
+          mountPath: /usr/share/ascon/pilot-server/settings
+        env:
+        - name: PATH
+          value: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        - name: ASPNETCORE_URLS
+          value: "http://+:80"
+        - name: TERM
+          value: "xterm-256color"
+        - name: DEBIAN_FRONTEND
+          value: "noninteractive"
+
+      volumes:
+        - name: logs
+          hostPath:
+            path: /volume3/pilot-server/ascon/logs
+        - name: databases
+          hostPath:
+            path: /volume3/pilot-server/ascon
+        - name: aspnet
+          hostPath:
+            path: /volume3/pilot-server/aspnet
+        - name: license
+          hostPath:
+            path: /volume3/pilot-server/lic
+        - name: settings
+          hostPath:
+            path: /volume3/pilot-server/settings
+            
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pilot-server-service
+spec:
+  type: NodePort
+  selector:
+    app: pilot-server
+  ports:
+    - name: main-port
+      port: 8545
+      targetPort: 5545
