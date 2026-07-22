@@ -1,4 +1,4 @@
-## Developer Certificate of Origin and License
+## Code of conduct
 
 By contributing to github.com, you accept and agree to the following terms and
 conditions for your present and future contributions submitted to github.com.
@@ -7,8 +7,6 @@ distributed by github.com, you reserve all right, title, and interest in and to
 your Contributions.
 
 _This notice should stay as the first item in the CONTRIBUTING.md file._
-
-## Code of conduct
 
 As contributors and maintainers of this project, we pledge to respect all people
 who contribute through reporting issues, posting feature requests, updating
