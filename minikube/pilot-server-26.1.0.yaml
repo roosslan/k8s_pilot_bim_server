@@ -19,9 +19,10 @@ spec:
         image: registry.ascon.ru/project/pilotdev/pilot/pilot-server:26.1.0
 
         command: ["./Ascon.Pilot.Daemon", "/App/settings.xml"]
-  #      ports:
-  #      - name: main-port
-  #        containerPort: 8095
+        ports:
+        - name: main-port
+          containerPort: 5545
+          hostPort: 8095
         volumeMounts:
         - name: logs
           mountPath: /App/logs
@@ -66,7 +67,7 @@ kind: Service
 metadata:
   name: pilot-server-service
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: pilot-server
   ports:
