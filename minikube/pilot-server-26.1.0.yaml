@@ -22,7 +22,7 @@ spec:
         ports:
         - name: main-port
           containerPort: 5545
-          hostPort: 8095
+#         hostPort: 8095
         volumeMounts:
         - name: logs
           mountPath: /App/logs
